@@ -1,0 +1,17 @@
+{
+  "name": "kiddios",
+  "version": "1.0.0",
+  "description": "Safe Social Media for Kids - Kiddios",
+  "main": "run.py",
+  "scripts": {
+    "start": "python run.py"
+  },
+  "keywords": ["social-media", "kids", "flask", "python", "web-app"],
+  "author": "Kiddios Team",
+  "license": "MIT",
+  "engines": {
+    "python": "3.8"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

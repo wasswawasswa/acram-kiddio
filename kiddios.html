@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos for Kiddios - Safe Social Media for Kids</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff7eb3;
+            --light: #f8f9fa;
+            --dark: #333;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        header {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            padding: 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .tagline {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 20px;
+            min-height: 500px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .btn {
+            background: linear-gradient(to right, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(to right, #ff758c 0%, #ff7eb3 100%);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .switch-form a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .video-feed {
+            margin-top: 20px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .video-header {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background: #f8f9fa;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .username {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .video-placeholder {
+            height: 300px;
+            background: linear-gradient(to right, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-placeholder i {
+            font-size: 64px;
+            opacity: 0.8;
+        }
+
+        .video-actions {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px;
+            background: #f8f9fa;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--primary);
+            font-size: 14px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .action-btn:hover {
+            color: var(--accent);
+        }
+
+        .action-btn i {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            padding: 15px;
+            border-top: 2px solid #f1f1f1;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--primary);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+        }
+
+        .parental-notice {
+            background: #fff4e6;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px dashed #ffa94d;
+        }
+
+        .parental-notice i {
+            color: var(--accent);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .forgot-password a {
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .profile-header {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 15px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .stat {
+            padding: 10px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .comment-section {
+            margin-top: 15px;
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .comment {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .comment-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .comment-content {
+            background: #f0f4ff;
+            padding: 10px;
+            border-radius: 10px;
+            flex-grow: 1;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .add-comment {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .add-comment input {
+            flex-grow: 1;
+            margin-right: 10px;
+            padding: 10px;
+        }
+
+        .google-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #4285F4;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .google-btn i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .heart-bounce {
+            animation: heartBounce 0.5s;
+        }
+
+        @keyframes heartBounce {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            50% { transform: scale(0.9); }
+            75% { transform: scale(1.1); }
+        }
+
+        /* Discover Screen Styles */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .category {
+            background: linear-gradient(to right, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .category.active {
+            background: linear-gradient(to right, #ff758c 0%, #ff7eb3 100%);
+        }
+
+        /* Create Screen Styles */
+        .create-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .create-option {
+            background: #f0f4ff;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .create-option:hover {
+            transform: scale(1.05);
+        }
+
+        .create-option i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--primary);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            cursor: pointer;
+        }
+
+        .upload-area i {
+            font-size: 50px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Alerts Screen Styles */
+        .alert-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .alert-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .alert-content {
+            flex-grow: 1;
+        }
+
+        .alert-time {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Profile Screen Styles */
+        .profile-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .profile-action {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .profile-action i {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .settings-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .settings-item i {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        /* Chat Screen Styles */
+        .chat-list {
+            margin-top: 20px;
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .chat-item:hover {
+            background: #f9f9f9;
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .chat-content {
+            flex-grow: 1;
+        }
+
+        .chat-name {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .chat-preview {
+            font-size: 14px;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 200px;
+        }
+
+        .chat-time {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .chat-screen {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+        }
+
+        .message.self {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 10px;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            background: #f0f4ff;
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 70%;
+        }
+
+        .message.self .message-content {
+            background: #e1f5fe;
+        }
+
+        .message-time {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-input input {
+            flex-grow: 1;
+            margin-right: 10px;
+        }
+
+        /* Download Screen Styles */
+        .download-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .download-thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: linear-gradient(to right, var(--primary) 0%, var(--secondary) 100%);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .download-info {
+            flex-grow: 1;
+        }
+
+        .download-name {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .download-size {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .download-action {
+            color: var(--primary);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-child"></i> Videos for Kiddios
+            </div>
+            <div class="tagline">A safe place for kids to share and have fun!</div>
+        </header>
+
+        <div class="content">
+            <!-- Login Screen -->
+            <div class="screen active" id="login-screen">
+                <h2>Welcome Back!</h2>
+
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Your username">
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Your password">
+                </div>
+
+                <button class="btn" id="login-btn">Log In</button>
+
+                <div class="google-btn" id="google-login">
+                    <i class="fab fa-google"></i> Sign in with Google
+                </div>
+
+                <div class="forgot-password">
+                    <a id="forgot-password-link">Forgot Password?</a>
+                </div>
+
+                <div class="switch-form">
+                    Don't have an account? <a id="show-signup">Sign Up</a>
+                </div>
+
+                <div class="parental-notice">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>Parental controls and monitoring are active on this account</p>
+                </div>
+            </div>
+
+            <!-- Signup Screen -->
+            <div class="screen" id="signup-screen">
+                <h2>Create Your Account</h2>
+
+                <div class="form-group">
+                    <label for="signup-username">Choose a Username</label>
+                    <input type="text" id="signup-username" placeholder="Fun username">
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Create a Password</label>
+                    <input type="password" id="signup-password" placeholder="Super secret password">
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-age">Your Age</label>
+                    <input type="number" id="signup-age" placeholder="How old are you?">
+                </div>
+
+                <div class="form-group">
+                    <label for="parent-email">Parent's Email</label>
+                    <input type="email" id="parent-email" placeholder="Mom or dad's email">
+                </div>
+
+                <button class="btn" id="signup-btn">Next</button>
+
+                <div class="google-btn" id="google-signup">
+                    <i class="fab fa-google"></i> Sign up with Google
+                </div>
+
+                <div class="switch-form">
+                    Already have an account? <a id="show-login">Log In</a>
+                </div>
+
+                <div class="parental-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Parental consent required for account creation</p>
+                </div>
+            </div>
+
+            <!-- Parent Consent Screen -->
+            <div class="screen" id="parent-consent">
+                <h2>Parental Consent</h2>
+
+                <div class="parental-notice">
+                    <i class="fas fa-envelope"></i>
+                    <p id="parent-email-text">We've sent a verification email to parentsemail@example.com</p>
+                    <p>Please ask your parent to check their email and approve your account.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="verification-code">Verification Code</label>
+                    <input type="text" id="verification-code" placeholder="Enter code from email">
+                </div>
+
+                <button class="btn" id="verify-btn">Verify</button>
+                <button class="btn btn-secondary" id="back-to-signup">Back</button>
+            </div>
+
+            <!-- Forgot Password Screen -->
+            <div class="screen" id="forgot-password-screen">
+                <h2>Reset Password</h2>
+
+                <div class="parental-notice">
+                    <i class="fas fa-key"></i>
+                    <p>Please enter your username. We'll send a password reset link to your parent's email.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="reset-username">Username</label>
+                    <input type="text" id="reset-username" placeholder="Your username">
+                </div>
+
+                <button class="btn" id="reset-password-btn">Send Reset Link</button>
+                <button class="btn btn-secondary" id="back-to-login">Back to Login</button>
+            </div>
+
+            <!-- Main App Screen -->
+            <div class="screen" id="main-app">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="user-avatar">K</div>
+                    <h2 id="profile-username">KiddoUser</h2>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="videos-count">12</div>
+                        <div class="stat-label">Videos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="followers-count">245</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="following-count">187</div>
+                        <div class="stat-label">Following</div>
+                    </div>
+                </div>
+
+                <div class="video-feed" id="video-feed">
+                    <!-- Videos will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Discover Screen -->
+            <div class="screen" id="discover-screen">
+                <h2>Discover</h2>
+
+                <div class="categories">
+                    <div class="category active">All</div>
+                    <div class="category">Funny</div>
+                    <div class="category">Art</div>
+                    <div class="category">Music</div>
+                    <div class="category">Dance</div>
+                    <div class="category">Games</div>
+                </div>
+
+                <div class="video-feed" id="discover-feed">
+                    <!-- Discover videos will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Create Screen -->
+            <div class="screen" id="create-screen">
+                <h2>Create Content</h2>
+
+                <div class="upload-area" id="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Upload Video or Photo</h3>
+                    <p>Click to select a file from your device</p>
+                    <input type="file" style="display: none;" id="file-upload">
+                </div>
+
+                <div class="form-group">
+                    <label for="create-caption">Caption</label>
+                    <textarea id="create-caption" placeholder="Add a fun caption..." rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="create-tags">Tags</label>
+                    <input type="text" id="create-tags" placeholder="#fun #art #music">
+                </div>
+
+                <button class="btn" id="publish-btn">Publish</button>
+            </div>
+
+            <!-- Alerts Screen -->
+            <div class="screen" id="alerts-screen">
+                <h2>Notifications</h2>
+
+                <div id="alerts-list">
+                    <!-- Alerts will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Profile Screen -->
+            <div class="screen" id="profile-screen">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profile-avatar">K</div>
+                    <h2 id="profile-displayname">KiddoUser</h2>
+                    <p>@kiddouser</p>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Videos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">356</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">210</div>
+                        <div class="stat-label">Following</div>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <div class="profile-action" id="edit-profile-btn">
+                        <i class="fas fa-user-edit"></i>
+                        <div>Edit Profile</div>
+                    </div>
+                    <div class="profile-action" id="upload-avatar-btn">
+                        <i class="fas fa-camera"></i>
+                        <div>Change Photo</div>
+                        <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                    </div>
+                    <div class="profile-action" data-screen="settings-screen">
+                        <i class="fas fa-cog"></i>
+                        <div>Settings</div>
+                    </div>
+                    <div class="profile-action">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>Privacy</div>
+                    </div>
+                    <div class="profile-action">
+                        <i class="fas fa-question-circle"></i>
+                        <div>Help</div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 20px 0 10px;">Account Settings</h3>
+
+                <div class="settings-list">
+                    <div class="settings-item">
+                        <div>
+                            <div>Parental Controls</div>
+                            <div class="alert-time">Managed by parent@example.com</div>
+                        </div>
+                     </div>
+                    <div class="settings-item">
+                        <div>
+                            <div>Screen Time Limits</div>
+                            <div class="alert-time">1 hour per day</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div>Privacy Settings</div>
+                            <div class="alert-time">Friends only</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="settings-item" id="logout-btn">
+                        <div>Log Out</div>
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Screen -->
+            <div class="screen" id="settings-screen">
+                <h2>Settings</h2>
+
+                <div class="settings-list">
+                    <div class="settings-item">
+                        <div>
+                            <div>Account</div>
+                            <div class="alert-time">Manage your account settings</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div>Privacy</div>
+                            <div class="alert-time">Control your privacy</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div>Notifications</div>
+                            <div class="alert-time">Manage alerts</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div>Content Preferences</div>
+                            <div class="alert-time">Set what you want to see</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div>Downloads</div>
+                            <div class="alert-time">Manage your downloaded content</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div>Help & Support</div>
+                            <div class="alert-time">Get help using Kiddios</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="settings-item" data-screen="profile-screen">
+                        <div>Back to Profile</div>
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Downloads Screen -->
+            <div class="screen" id="downloads-screen">
+                <h2>Downloads</h2>
+
+                <div id="downloads-list">
+                    <div class="download-item">
+                        <div class="download-thumb">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="download-info">
+                            <div class="download-name">Funny Cat Video</div>
+                            <div class="download-size">15.2 MB</div>
+                        </div>
+                        <div class="download-action">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="download-item">
+                        <div class="download-thumb">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="download-info">
+                            <div class="download-name">Rainbow Art Image</div>
+                            <div class="download-size">3.7 MB</div>
+                        </div>
+                        <div class="download-action">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="download-item">
+                        <div class="download-thumb">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="download-info">
+                            <div class="download-name">Dance Tutorial</div>
+                            <div class="download-size">28.4 MB</div>
+                        </div>
+                        <div class="download-action">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat List Screen -->
+            <div class="screen" id="chat-list-screen">
+                <h2>Messages</h2>
+
+                <div class="chat-list" id="chat-list">
+                    <!-- Chat list will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Chat Screen -->
+            <div class="screen" id="chat-screen">
+                <div class="chat-header">
+                    <div class="avatar">S</div>
+                    <div class="username">SillyKid123</div>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Messages will be loaded here -->
+                </div>
+
+                <div class="chat-input">
+                    <input type="text" placeholder="Type a message..." id="message-input">
+                    <button class="btn" id="send-message-btn">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav">
+            <div class="nav-item active" data-screen="main-app">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" data-screen="discover-screen">
+                <i class="fas fa-search"></i>
+                <span>Discover</span>
+            </div>
+            <div class="nav-item" data-screen="create-screen">
+                <i class="fas fa-plus-circle"></i>
+                <span>Create</span>
+            </div>
+            <div class="nav-item" data-screen="alerts-screen">
+                <i class="fas fa-bell"></i>
+                <span>Alerts</span>
+            </div>
+            <div class="nav-item" data-screen="profile-screen">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> <span id="notification-text">Operation successful!</span>
+    </div>
+
+    <script>
+        // API Configuration - Auto-detect deployment environment
+        function getApiBaseUrl() {
+            const hostname = window.location.hostname;
+            const protocol = window.location.protocol;
+
+            // Glitch deployment
+            if (hostname.includes('glitch.me')) {
+                return `${protocol}//${hostname}/api`;
+            }
+
+            // Local development with Flask backend
+            if (hostname === 'localhost' || hostname === '127.0.0.1') {
+                return 'http://localhost:5000/api';
+            }
+
+            // Production deployment
+            return `${protocol}//${hostname}/api`;
+        }
+
+        const API_BASE_URL = getApiBaseUrl();
+        const WS_BASE_URL = API_BASE_URL.replace('/api', '').replace('http', 'ws');
+
+        // Global state
+        let currentUser = null;
+        let currentToken = null;
+        let socket = null;
+        let isAuthenticated = false;
+        let currentUserId = null;
+
+        // Utility functions
+        function getAuthHeaders() {
+            return currentToken ? { 'Authorization': `Bearer ${currentToken}` } : {};
+        }
+
+        // Helper function to check if string contains only digits
+        String.prototype.isdigit = function() {
+            return /^\d+$/.test(this);
+        };
+
+        async function apiRequest(endpoint, options = {}) {
+            const url = `${API_BASE_URL}${endpoint}`;
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...getAuthHeaders(),
+                    ...options.headers
+                },
+                ...options
+            };
+
+            try {
+                const response = await fetch(url, config);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    // Handle authentication errors
+                    if (response.status === 401) {
+                        logout();
+                        return;
+                    }
+                    throw new Error(data.error || 'API request failed');
+                }
+
+                return data;
+            } catch (error) {
+                console.error('API Error:', error);
+                if (error.message !== 'User not authenticated') {
+                    showNotification(error.message, false);
+                }
+                throw error;
+            }
+        }
+
+        // Authentication guard
+        function requireAuth() {
+            if (!isAuthenticated || !currentUser) {
+                showScreen(document.getElementById('login-screen'));
+                showNotification('Please log in to continue', false);
+                return false;
+            }
+            return true;
+        }
+
+        // Check authentication status
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('/api/auth/session');
+                const data = await response.json();
+
+                if (data.authenticated && data.user) {
+                    isAuthenticated = true;
+                    currentUser = data.user;
+                    currentUserId = data.user.id;
+                    updateUIForAuthenticatedUser();
+                    return true;
+                } else {
+                    isAuthenticated = false;
+                    currentUser = null;
+                    currentUserId = null;
+                    showLoginScreen();
+                    return false;
+                }
+            } catch (error) {
+                console.error('Auth check failed:', error);
+                showLoginScreen();
+                return false;
+            }
+        }
+
+        function showNotification(message, isSuccess = true) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+
+            notificationText.textContent = message;
+            notification.style.background = isSuccess ? '#d4edda' : '#f8d7da';
+            notification.style.color = isSuccess ? '#155724' : '#721c24';
+            notification.querySelector('i').className = isSuccess ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function showScreen(screenElement) {
+            // Check authentication for protected screens
+            const protectedScreens = ['main-app', 'discover-screen', 'create-screen', 'alerts-screen', 'profile-screen', 'chat-list-screen', 'chat-screen', 'settings-screen', 'downloads-screen'];
+
+            if (protectedScreens.includes(screenElement.id) && !requireAuth()) {
+                return;
+            }
+
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            screenElement.classList.add('active');
+
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // If it's one of the main app screens, activate the corresponding nav item
+            if (screenElement.id !== 'login-screen' &&
+                screenElement.id !== 'signup-screen' &&
+                screenElement.id !== 'parent-consent' &&
+                screenElement.id !== 'forgot-password-screen' &&
+                screenElement.id !== 'chat-screen' &&
+                screenElement.id !== 'settings-screen' &&
+                screenElement.id !== 'downloads-screen') {
+
+                const navItem = document.querySelector(`.nav-item[data-screen="${screenElement.id}"]`);
+                if (navItem) {
+                    navItem.classList.add('active');
+                }
+            }
+
+            // Load content for specific screens
+            if (screenElement.id === 'discover-screen') {
+                loadDiscoverVideos();
+            } else if (screenElement.id === 'alerts-screen') {
+                loadNotifications();
+            } else if (screenElement.id === 'chat-list-screen') {
+                loadChatList();
+            } else if (screenElement.id === 'main-app') {
+                loadUserFeed();
+            } else if (screenElement.id === 'profile-screen') {
+                loadUserProfile();
+            } else if (screenElement.id === 'settings-screen') {
+                loadSettings();
+            }
+        }
+
+        function showLoginScreen() {
+            showScreen(document.getElementById('login-screen'));
+        }
+
+        function updateUIForAuthenticatedUser() {
+            if (!currentUser) return;
+
+            // Update profile information
+            updateUserProfile();
+
+            // Show navigation
+            document.querySelector('.nav').style.display = 'flex';
+
+            // Load initial data
+            loadUserFeed();
+        }
+
+        // Authentication functions
+        async function login(username, password) {
+            try {
+                const data = await apiRequest('/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ username, password })
+                });
+
+                currentUser = data.user;
+                currentToken = data.access_token;
+                currentUserId = data.user.id;
+                isAuthenticated = true;
+
+                // Store in localStorage
+                localStorage.setItem('kiddios_token', currentToken);
+                localStorage.setItem('kiddios_user', JSON.stringify(currentUser));
+
+                // Initialize WebSocket connection
+                initializeWebSocket();
+
+                return data;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        async function loginWithGoogle() {
+            try {
+                // Redirect to Google OAuth
+                window.location.href = '/api/auth/google';
+            } catch (error) {
+                console.error('Google login error:', error);
+                showNotification('Google login failed', false);
+            }
+        }
+
+        async function signup(username, password, age, parentEmail) {
+            try {
+                const data = await apiRequest('/auth/register', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        username,
+                        password,
+                        age: parseInt(age),
+                        parent_email: parentEmail
+                    })
+                });
+
+                return data;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        async function verifyAccount(userId, verificationCode) {
+            try {
+                const data = await apiRequest('/auth/verify', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        user_id: userId,
+                        verification_code: verificationCode
+                    })
+                });
+
+                currentUser = data.user;
+                currentToken = data.access_token;
+                currentUserId = data.user.id;
+                isAuthenticated = true;
+
+                localStorage.setItem('kiddios_token', currentToken);
+                localStorage.setItem('kiddios_user', JSON.stringify(currentUser));
+
+                initializeWebSocket();
+
+                return data;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        // User profile functions
+        async function loadUserProfile() {
+            if (!requireAuth()) return;
+
+            try {
+                const data = await apiRequest(`/users/${currentUserId}`);
+                // Update profile information
+                document.getElementById('profile-displayname').textContent = data.user.username;
+                document.getElementById('profile-avatar').textContent = data.user.avatar;
+
+                // Update stats
+                const videosStat = document.querySelector('#profile-screen .stat:nth-child(1) .stat-value');
+                const followersStat = document.querySelector('#profile-screen .stat:nth-child(2) .stat-value');
+                const followingStat = document.querySelector('#profile-screen .stat:nth-child(3) .stat-value');
+
+                if (videosStat) videosStat.textContent = data.user.videos_count || 0;
+                if (followersStat) followersStat.textContent = data.user.followers_count || 0;
+                if (followingStat) followingStat.textContent = data.user.following_count || 0;
+
+            } catch (error) {
+                console.error('Failed to load user profile:', error);
+            }
+        }
+
+        // Settings functions
+        async function loadSettings() {
+            if (!requireAuth()) return;
+
+            try {
+                const data = await apiRequest('/parental-controls');
+
+                // Update settings display
+                const parentalEmail = document.querySelector('.settings-item .alert-time');
+                if (parentalEmail) {
+                    parentalEmail.textContent = currentUser.parent_email || 'Not set';
+                }
+
+                // Update screen time display
+                const screenTime = document.querySelector('.settings-item:nth-child(2) .alert-time');
+                if (screenTime && data.parental_controls) {
+                    screenTime.textContent = `${data.parental_controls.screen_time_limit} minutes per day`;
+                }
+
+                // Update privacy settings
+                const privacy = document.querySelector('.settings-item:nth-child(3) .alert-time');
+                if (privacy && data.parental_controls) {
+                    privacy.textContent = data.parental_controls.content_filter_level === 'strict' ? 'Strict' :
+                                        data.parental_controls.content_filter_level === 'moderate' ? 'Moderate' : 'Relaxed';
+                }
+
+            } catch (error) {
+                console.error('Failed to load settings:', error);
+            }
+        }
+
+        async function logout() {
+            try {
+                await apiRequest('/auth/logout', { method: 'POST' });
+            } catch (error) {
+                console.error('Logout API error:', error);
+            }
+
+            // Clear local state
+            currentUser = null;
+            currentToken = null;
+            currentUserId = null;
+            isAuthenticated = false;
+
+            localStorage.removeItem('kiddios_token');
+            localStorage.removeItem('kiddios_user');
+
+            if (socket) {
+                socket.disconnect();
+                socket = null;
+            }
+
+            // Hide navigation
+            document.querySelector('.nav').style.display = 'none';
+
+            showLoginScreen();
+            showNotification('Logged out successfully! Come back soon!');
+        }
+
+        function initializeWebSocket() {
+            if (socket) {
+                socket.disconnect();
+            }
+
+            socket = io(WS_BASE_URL, {
+                auth: { token: currentToken }
+            });
+
+            socket.on('receive_message', (data) => {
+                if (data.sender_id !== currentUser.id) {
+                    showNotification(`New message from ${data.sender_username || 'someone'}`);
+                    // Refresh chat if we're in chat screen
+                    if (document.getElementById('chat-screen').classList.contains('active')) {
+                        loadChatMessages();
+                    }
+                }
+            });
+
+            socket.on('notification', (data) => {
+                showNotification(data.message);
+                // Refresh notifications if we're in alerts screen
+                if (document.getElementById('alerts-screen').classList.contains('active')) {
+                    loadNotifications();
+                }
+            });
+        }
+
+        // Video functions
+        async function loadUserFeed() {
+            try {
+                const data = await apiRequest('/feed');
+                renderVideos(data.videos, 'video-feed');
+                updateUserProfile();
+            } catch (error) {
+                console.error('Failed to load feed:', error);
+            }
+        }
+
+        async function loadDiscoverVideos() {
+            try {
+                const data = await apiRequest('/videos');
+                renderVideos(data.videos, 'discover-feed');
+            } catch (error) {
+                console.error('Failed to load discover videos:', error);
+            }
+        }
+
+        function renderVideos(videos, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            videos.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                videoCard.innerHTML = `
+                    <div class="video-header">
+                        <div class="avatar">${video.author_avatar || video.author.charAt(0).toUpperCase()}</div>
+                        <div class="username">${video.author}</div>
+                    </div>
+                    <div class="video-placeholder" style="background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);">
+                        <div class="text-center text-white">
+                            <div style="font-size: 48px;">${getEmojiForVideo(video.title)}</div>
+                            <div class="text-lg font-semibold">${video.title}</div>
+                            <button class="play-btn" style="background: rgba(255,255,255,0.2); border: none; border-radius: 50%; padding: 15px; margin-top: 15px;">
+                                <i class="fas fa-play" style="font-size: 24px;"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="video-actions">
+                        <div class="action-btn like-btn" data-video-id="${video.id}">
+                            <i class="fas fa-heart"></i>
+                            <span class="like-count">${video.likes_count}</span>
+                        </div>
+                        <div class="action-btn comment-btn" data-video-id="${video.id}">
+                            <i class="fas fa-comment"></i>
+                            <span>${video.comments_count}</span>
+                        </div>
+                        <div class="action-btn">
+                            <i class="fas fa-share"></i>
+                            <span>Share</span>
+                        </div>
+                        <div class="action-btn download-btn" data-video-id="${video.id}">
+                            <i class="fas fa-download"></i>
+                            <span>Save</span>
+                        </div>
+                    </div>
+                    <div class="comment-section" id="comments-${video.id}" style="display: none;">
+                        <div id="comments-list-${video.id}"></div>
+                        <div class="add-comment">
+                            <input type="text" placeholder="Add a comment..." id="comment-input-${video.id}">
+                            <button class="btn" onclick="addComment('${video.id}')">Post</button>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(videoCard);
+            });
+
+            // Add event listeners
+            addVideoEventListeners();
+        }
+
+        function getEmojiForVideo(title) {
+            const emojis = ['🎬', '📹', '🎥', '🎪', '🎨', '🎵', '💃', '🎮', '🌟', '✨'];
+            return emojis[Math.floor(Math.random() * emojis.length)];
+        }
+
+        function addVideoEventListeners() {
+            // Like buttons
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                btn.addEventListener('click', async function() {
+                    const videoId = this.getAttribute('data-video-id');
+                    const heartIcon = this.querySelector('i');
+                    const likeCount = this.querySelector('.like-count');
+
+                    try {
+                        const data = await apiRequest(`/videos/${videoId}/like`, { method: 'POST' });
+
+                        if (data.liked) {
+                            heartIcon.classList.add('fas');
+                            heartIcon.classList.remove('far');
+                            showNotification('Liked video!');
+                        } else {
+                            heartIcon.classList.remove('fas');
+                            heartIcon.classList.add('far');
+                        }
+
+                        likeCount.textContent = parseInt(likeCount.textContent) + (data.liked ? 1 : -1);
+
+                    } catch (error) {
+                        console.error('Failed to like video:', error);
+                    }
+                });
+            });
+
+            // Comment buttons
+            document.querySelectorAll('.comment-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const videoId = this.getAttribute('data-video-id');
+                    const commentSection = document.getElementById(`comments-${videoId}`);
+
+                    if (commentSection.style.display === 'none') {
+                        loadComments(videoId);
+                        commentSection.style.display = 'block';
+                    } else {
+                        commentSection.style.display = 'none';
+                    }
+                });
+            });
+
+            // Download buttons
+            document.querySelectorAll('.download-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const videoId = this.getAttribute('data-video-id');
+                    showNotification('Video downloaded to your device!');
+                });
+            });
+        }
+
+        async function loadComments(videoId) {
+            try {
+                const data = await apiRequest(`/videos/${videoId}/comments`);
+                const commentsList = document.getElementById(`comments-list-${videoId}`);
+                commentsList.innerHTML = '';
+
+                data.comments.forEach(comment => {
+                    const commentElement = document.createElement('div');
+                    commentElement.className = 'comment';
+                    const avatarDisplay = comment.author_avatar && comment.author_avatar.startsWith('/uploads/')
+                        ? `<img src="${comment.author_avatar}" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`
+                        : comment.author.charAt(0).toUpperCase();
+
+                    commentElement.innerHTML = `
+                        <div class="comment-avatar" style="${comment.author_avatar && comment.author_avatar.startsWith('/uploads/') ? 'background: none;' : ''}">${avatarDisplay}</div>
+                        <div class="comment-content">
+                            <div class="comment-author">${comment.author}</div>
+                            <div>${comment.content}</div>
+                        </div>
+                    `;
+                    commentsList.appendChild(commentElement);
+                });
+            } catch (error) {
+                console.error('Failed to load comments:', error);
+            }
+        }
+
+        async function addComment(videoId) {
+            const input = document.getElementById(`comment-input-${videoId}`);
+            const content = input.value.trim();
+
+            if (!content) {
+                showNotification('Please enter a comment', false);
+                return;
+            }
+
+            try {
+                const data = await apiRequest(`/videos/${videoId}/comments`, {
+                    method: 'POST',
+                    body: JSON.stringify({ content })
+                });
+
+                input.value = '';
+                showNotification('Comment added successfully!');
+
+                // Reload comments
+                loadComments(videoId);
+            } catch (error) {
+                console.error('Failed to add comment:', error);
+            }
+        }
+
+        // Notification functions
+        async function loadNotifications() {
+            try {
+                const data = await apiRequest('/notifications');
+                const alertsList = document.getElementById('alerts-list');
+                alertsList.innerHTML = '';
+
+                data.notifications.forEach(notification => {
+                    const alertItem = document.createElement('div');
+                    alertItem.className = 'alert-item';
+                    alertItem.innerHTML = `
+                        <div class="alert-avatar">${notification.related_user_avatar || notification.related_user.charAt(0).toUpperCase()}</div>
+                        <div class="alert-content">
+                            <div><b>${notification.related_user}</b> ${notification.content}</div>
+                            <div class="alert-time">${new Date(notification.created_at).toLocaleDateString()}</div>
+                        </div>
+                        <i class="fas fa-${notification.type === 'like' ? 'heart' : notification.type === 'comment' ? 'comment' : 'user-plus'}" style="color: ${notification.type === 'like' ? '#ff6b6b' : notification.type === 'comment' ? '#4facfe' : '#43e97b'};"></i>
+                    `;
+
+                    alertsList.appendChild(alertItem);
+                });
+            } catch (error) {
+                console.error('Failed to load notifications:', error);
+            }
+        }
+
+        // Chat functions
+        async function loadChatList() {
+            try {
+                // For now, we'll get recent conversations from messages
+                const data = await apiRequest('/messages/recent');
+                const chatList = document.getElementById('chat-list');
+                chatList.innerHTML = '';
+
+                data.conversations.forEach(conversation => {
+                    const chatItem = document.createElement('div');
+                    chatItem.className = 'chat-item';
+                    chatItem.onclick = () => openChat(conversation.user_id);
+
+                    chatItem.innerHTML = `
+                        <div class="chat-avatar">${conversation.avatar}</div>
+                        <div class="chat-content">
+                            <div class="chat-name">${conversation.username}</div>
+                            <div class="chat-preview">${conversation.last_message || 'Start a conversation!'}</div>
+                        </div>
+                        <div class="chat-time">${conversation.time || ''}</div>
+                    `;
+
+                    chatList.appendChild(chatItem);
+                });
+            } catch (error) {
+                console.error('Failed to load chat list:', error);
+            }
+        }
+
+        async function openChat(userId) {
+            try {
+                const userData = await apiRequest(`/users/${userId}`);
+                const chatHeader = document.querySelector('.chat-header');
+                chatHeader.innerHTML = `
+                    <div class="avatar">${userData.user.avatar}</div>
+                    <div class="username">${userData.user.username}</div>
+                `;
+
+                showScreen(document.getElementById('chat-screen'));
+                loadChatMessages(userId);
+            } catch (error) {
+                console.error('Failed to open chat:', error);
+            }
+        }
+
+        async function loadChatMessages(recipientId) {
+            try {
+                const data = await apiRequest(`/messages/${recipientId}`);
+                const chatMessages = document.getElementById('chat-messages');
+                chatMessages.innerHTML = '';
+
+                data.messages.forEach(message => {
+                    const messageElement = document.createElement('div');
+                    messageElement.className = `message ${message.sender_id === currentUser.id ? 'self' : ''}`;
+
+                    messageElement.innerHTML = `
+                        <div class="message-avatar">${message.sender_id === currentUser.id ? currentUser.avatar : message.sender.charAt(0).toUpperCase()}</div>
+                        <div class="message-content">
+                            <div>${message.content}</div>
+                            <div class="message-time">${new Date(message.timestamp).toLocaleTimeString()}</div>
+                        </div>
+                    `;
+
+                    chatMessages.appendChild(messageElement);
+                });
+
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            } catch (error) {
+                console.error('Failed to load messages:', error);
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('message-input');
+            const content = input.value.trim();
+
+            if (!content) return;
+
+            // Get recipient ID from chat header
+            const recipientAvatar = document.querySelector('.chat-header .avatar');
+            const recipientUsername = document.querySelector('.chat-header .username').textContent;
+
+            try {
+                // Find user by username (this is a simplified approach)
+                const searchData = await apiRequest(`/search/users?q=${recipientUsername}`);
+                if (searchData.users.length === 0) {
+                    showNotification('User not found', false);
+                    return;
+                }
+
+                const recipientId = searchData.users[0].id;
+
+                const data = await apiRequest(`/messages/${recipientId}`, {
+                    method: 'POST',
+                    body: JSON.stringify({ content })
+                });
+
+                input.value = '';
+                loadChatMessages(recipientId);
+                showNotification('Message sent!');
+            } catch (error) {
+                console.error('Failed to send message:', error);
+            }
+        }
+
+        // User search function
+        async function searchUsers(query) {
+            if (!query.trim()) return;
+
+            try {
+                const data = await apiRequest(`/search/users?q=${encodeURIComponent(query)}`);
+                // Display search results (you can implement a search results UI)
+                console.log('Search results:', data.users);
+                showNotification(`Found ${data.users.length} users`);
+            } catch (error) {
+                console.error('Search failed:', error);
+            }
+        }
+
+        // Upload functions
+        async function uploadVideo(file, title, description, tags) {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('title', title);
+            formData.append('description', description || '');
+            formData.append('tags', tags || '');
+
+            try {
+                const data = await apiRequest('/videos', {
+                    method: 'POST',
+                    headers: {}, // Let browser set content-type for FormData
+                    body: formData
+                });
+
+                showNotification('Video uploaded successfully!');
+                return data;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        function updateUserProfile() {
+            if (!currentUser) return;
+
+            // Update avatar displays
+            const avatarElements = [
+                document.getElementById('user-avatar'),
+                document.getElementById('profile-avatar')
+            ];
+
+            avatarElements.forEach(element => {
+                if (element) {
+                    if (currentUser.avatar && currentUser.avatar.startsWith('/uploads/')) {
+                        // It's an uploaded image
+                        element.innerHTML = `<img src="${currentUser.avatar}" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+                        element.style.background = 'none';
+                    } else {
+                        // It's a single character avatar
+                        element.textContent = currentUser.avatar || 'K';
+                        element.innerHTML = ''; // Clear any previous image
+                        element.style.background = 'linear-gradient(to right, var(--primary) 0%, var(--secondary) 100%)';
+                    }
+                }
+            });
+
+            // Update username displays
+            const usernameElements = [
+                document.getElementById('profile-username'),
+                document.getElementById('profile-displayname')
+            ];
+
+            usernameElements.forEach(element => {
+                if (element) {
+                    element.textContent = currentUser.username;
+                }
+            });
+
+            // Update stats
+            const videosCount = document.getElementById('videos-count');
+            const followersCount = document.getElementById('followers-count');
+            const followingCount = document.getElementById('following-count');
+
+            if (videosCount) videosCount.textContent = currentUser.videos_count || 0;
+            if (followersCount) followersCount.textContent = currentUser.followers_count || 0;
+            if (followingCount) followingCount.textContent = currentUser.following_count || 0;
+        }
+
+        // Check authentication status
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+
+                if (data.authenticated) {
+                    // Get user info from session
+                    const userResponse = await fetch('/api/auth/profile', {
+                        headers: getAuthHeaders()
+                    });
+
+                    if (userResponse.ok) {
+                        const userData = await userResponse.json();
+                        currentUser = userData.user;
+                        currentUserId = userData.user.id;
+                        isAuthenticated = true;
+
+                        localStorage.setItem('kiddios_user', JSON.stringify(currentUser));
+                        return true;
+                    }
+                }
+            } catch (error) {
+                console.error('Auth check failed:', error);
+            }
+            return false;
+        }
+
+        // Initialize app
+        async function initializeApp() {
+            // Hide navigation initially
+            const nav = document.querySelector('.nav');
+            if (nav) nav.style.display = 'none';
+
+            // Check authentication status
+            const isAuth = await checkAuthStatus();
+
+            if (isAuth) {
+                // User is authenticated, show main app
+                showScreen(document.getElementById('main-app'));
+                updateUserProfile();
+                initializeWebSocket();
+            } else {
+                // User is not authenticated, show login
+                showLoginScreen();
+            }
+
+            // Add Socket.IO script
+            const socketScript = document.createElement('script');
+            socketScript.src = 'https://cdn.socket.io/4.7.2/socket.io.min.js';
+            document.head.appendChild(socketScript);
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login form
+            document.getElementById('login-btn').addEventListener('click', async function() {
+                const username = document.getElementById('login-username').value.trim();
+                const password = document.getElementById('login-password').value;
+
+                if (!username || !password) {
+                    showNotification('Please enter username and password', false);
+                    return;
+                }
+
+                try {
+                    const data = await login(username, password);
+
+                    // Check if account needs verification
+                    if (data.next_step === 'verification_required') {
+                        localStorage.setItem('pending_verification_user_id', data.user_id);
+                        document.getElementById('parent-email-text').textContent =
+                            'Your account needs to be verified. Please check your parent\'s email for the verification code.';
+                        showScreen(document.getElementById('parent-consent'));
+                        showNotification(data.message, false);
+                        return;
+                    }
+
+                    showScreen(document.getElementById('main-app'));
+                    showNotification('Welcome back, ' + currentUser.username + '! 🎉');
+
+                } catch (error) {
+                    if (error.message.includes('not verified')) {
+                        showNotification('Account not verified. Please check your parent\'s email.', false);
+                    } else {
+                        showNotification(error.message || 'Login failed. Please check your credentials.', false);
+                    }
+                }
+            });
+
+            // Google OAuth login
+            document.getElementById('google-login').addEventListener('click', function(e) {
+                e.preventDefault();
+                // Redirect to Google OAuth
+                window.location.href = '/api/auth/google';
+            });
+
+            // Google OAuth signup
+            document.getElementById('google-signup').addEventListener('click', function(e) {
+                e.preventDefault();
+                // Redirect to Google OAuth
+                window.location.href = '/api/auth/google';
+            });
+
+            // Avatar upload
+            document.getElementById('upload-avatar-btn').addEventListener('click', function() {
+                document.getElementById('avatar-upload').click();
+            });
+
+            document.getElementById('avatar-upload').addEventListener('change', async function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                // Validate file type
+                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+                if (!allowedTypes.includes(file.type)) {
+                    showNotification('Please select a valid image file (JPG, PNG, or GIF)', false);
+                    return;
+                }
+
+                // Validate file size (5MB max)
+                if (file.size > 5 * 1024 * 1024) {
+                    showNotification('File too large. Maximum size is 5MB.', false);
+                    return;
+                }
+
+                try {
+                    const formData = new FormData();
+                    formData.append('avatar', file);
+
+                    const response = await fetch('/api/auth/upload-avatar', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${currentToken}`
+                        },
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        currentUser = data.user;
+                        localStorage.setItem('kiddios_user', JSON.stringify(currentUser));
+
+                        // Update avatar displays
+                        updateUserProfile();
+                        showNotification('Profile picture updated successfully!');
+                    } else {
+                        showNotification(data.error || 'Upload failed', false);
+                    }
+                } catch (error) {
+                    console.error('Avatar upload error:', error);
+                    showNotification('Upload failed. Please try again.', false);
+                }
+            });
+
+            // Signup form
+            document.getElementById('signup-btn').addEventListener('click', async function() {
+                const username = document.getElementById('signup-username').value.trim();
+                const password = document.getElementById('signup-password').value;
+                const age = document.getElementById('signup-age').value;
+                const parentEmail = document.getElementById('parent-email').value.trim().toLowerCase();
+
+                // Validation
+                if (!username || !password || !age || !parentEmail) {
+                    showNotification('Please fill all fields', false);
+                    return;
+                }
+
+                if (username.length < 3 || username.length > 20) {
+                    showNotification('Username must be 3-20 characters long', false);
+                    return;
+                }
+
+                if (!username.replace('_', '').replace('-', '').isalnum()) {
+                    showNotification('Username can only contain letters, numbers, underscores, and hyphens', false);
+                    return;
+                }
+
+                if (password.length < 6) {
+                    showNotification('Password must be at least 6 characters long', false);
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(parentEmail)) {
+                    showNotification('Please enter a valid email address', false);
+                    return;
+                }
+
+                try {
+                    const data = await signup(username, password, age, parentEmail);
+
+                    // Store user ID for verification
+                    if (data.user_id) {
+                        localStorage.setItem('pending_verification_user_id', data.user_id);
+                    }
+
+                    document.getElementById('parent-email-text').textContent =
+                        `We've sent a verification email to ${parentEmail}`;
+                    showScreen(document.getElementById('parent-consent'));
+                    showNotification('Account created successfully! Check your parent\'s email for the verification code.');
+                } catch (error) {
+                    showNotification(error.message || 'Signup failed. Please try again.', false);
+                }
+            });
+
+            // Verification form
+            document.getElementById('verify-btn').addEventListener('click', async function() {
+                const verificationCode = document.getElementById('verification-code').value.trim();
+
+                if (!verificationCode) {
+                    showNotification('Please enter verification code', false);
+                    return;
+                }
+
+                if (verificationCode.length !== 6 || !verificationCode.isdigit()) {
+                    showNotification('Verification code must be 6 digits', false);
+                    return;
+                }
+
+                // Get user ID from localStorage (set during signup)
+                const userId = localStorage.getItem('pending_verification_user_id');
+
+                if (!userId) {
+                    showNotification('Session expired. Please sign up again.', false);
+                    showScreen(document.getElementById('signup-screen'));
+                    return;
+                }
+
+                try {
+                    const data = await verifyAccount(userId, verificationCode);
+
+                    // Clear the pending verification
+                    localStorage.removeItem('pending_verification_user_id');
+
+                    showScreen(document.getElementById('main-app'));
+                    showNotification('🎉 Account verified successfully! Welcome to Kiddios!');
+                } catch (error) {
+                    showNotification(error.message || 'Verification failed', false);
+                }
+            });
+
+            // Navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const screenName = this.getAttribute('data-screen');
+                    showScreen(document.getElementById(screenName));
+                });
+            });
+
+            // Settings navigation
+            document.querySelectorAll('.settings-item').forEach(item => {
+                if (item.getAttribute('data-screen')) {
+                    item.addEventListener('click', function() {
+                        const screenName = this.getAttribute('data-screen');
+                        showScreen(document.getElementById(screenName));
+                    });
+                }
+            });
+
+            // Form switches
+            document.getElementById('show-signup').addEventListener('click', () =>
+                showScreen(document.getElementById('signup-screen')));
+            document.getElementById('show-login').addEventListener('click', () =>
+                showScreen(document.getElementById('login-screen')));
+            document.getElementById('back-to-signup').addEventListener('click', () =>
+                showScreen(document.getElementById('signup-screen')));
+            document.getElementById('back-to-login').addEventListener('click', () =>
+                showScreen(document.getElementById('login-screen')));
+
+            // File upload
+            document.getElementById('upload-area').addEventListener('click', () =>
+                document.getElementById('file-upload').click());
+
+            document.getElementById('file-upload').addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    showNotification('File selected! Now add a caption and tags.');
+                }
+            });
+
+            // Publish video
+            document.getElementById('publish-btn').addEventListener('click', async function() {
+                const fileInput = document.getElementById('file-upload');
+                const caption = document.getElementById('create-caption').value;
+                const tags = document.getElementById('create-tags').value;
+
+                if (!fileInput.files.length) {
+                    showNotification('Please select a file to upload', false);
+                    return;
+                }
+
+                if (!caption.trim()) {
+                    showNotification('Please add a caption', false);
+                    return;
+                }
+
+                try {
+                    await uploadVideo(fileInput.files[0], caption, '', tags);
+                    fileInput.value = '';
+                    document.getElementById('create-caption').value = '';
+                    document.getElementById('create-tags').value = '';
+                    showScreen(document.getElementById('main-app'));
+                } catch (error) {
+                    showNotification('Upload failed', false);
+                }
+            });
+
+            // Logout
+            document.getElementById('logout-btn').addEventListener('click', function() {
+                logout();
+                showNotification('Logged out successfully');
+            });
+
+            // Send message
+            document.getElementById('send-message-btn').addEventListener('click', sendMessage);
+            document.getElementById('message-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Signup
+            signupBtn.addEventListener('click', async () => {
+                const username = document.getElementById('signup-username').value;
+                const password = document.getElementById('signup-password').value;
+                const age = document.getElementById('signup-age').value;
+                const parentEmail = document.getElementById('parent-email').value;
+                if (username && password && age && parentEmail) {
+                    const res = await fetch('http://localhost:5000/api/signup', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, password, age, parentEmail })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        showNotification('Account created! Please log in.');
+                        showScreen(loginScreen);
+                    } else {
+                        showNotification(data.error, false);
+                    }
+                } else {
+                    showNotification('Please fill all fields', false);
+                }
+            });
+
+            // Login
+            loginBtn.addEventListener('click', async () => {
+                const username = document.getElementById('login-username').value;
+                const password = document.getElementById('login-password').value;
+                if (username && password) {
+                    const res = await fetch('http://localhost:5000/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, password })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        localStorage.setItem('token', data.token);
+                        showNotification('Welcome back, ' + username + '!');
+                        // ...update UI...
+                    } else {
+                        showNotification(data.error, false);
+                    }
+                } else {
+                    showNotification('Please enter username and password', false);
+                }
+            });
+
+            // Initialize the app
+            initializeApp();
+        });
+    </script>
+</body>
+</html>
